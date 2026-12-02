@@ -1,0 +1,28 @@
+import { useState } from 'react'
+import { Page, Section, Note, Pill } from '../components/ui'
+import { HashTable, Probe } from '../engines/ds'
+import { useRecentViz } from '../lib/recent'
+const MODES: [Probe, string][] = [['chaining', 'Separate chaining'], ['linear', 'Linear probing'], ['quadratic', 'Quadratic probing'], ['double', 'Double hashing']]
+export default function Hashing() {
+  useRecentViz('hash', 'Hash Table Visualizer', '/hashing')
+  const [mode, setMode] = useState<Probe>('chaining'); const [tbl, setTbl] = useState(() => new HashTable('chaining', 7)); const [, bump] = useState(0); const [v, setV] = useState('15'); const [log, setLog] = useState<string[]>(['Insert some keys. h(k) = k mod capacity.']); const [hit, setHit] = useState<number | null>(null)
+  const x = Number(v); const ok = Number.isInteger(x)
+  const op = (kind: 'insert' | 'search' | 'remove') => { if (!ok) { setLog(['Enter a whole number key.']); return } const r = kind === 'insert' ? tbl.insert(x) : kind === 'search' ? tbl.search(x) : tbl.remove(x); setLog(r.log); setHit(r.slot); bump((n) => n + 1) }
+  const switchMode = (m: Probe) => { setMode(m); setTbl(new HashTable(m, 7)); setLog([`Switched to ${MODES.find((a) => a[0] === m)![1]}. Table cleared.`]); setHit(null) }
+  const load = tbl.load()
+  return (
+    <Page title="Hash Table Visualizer" badge="Visualizer" lead="Insert, search and delete keys and watch collisions get resolved by chaining, linear probing, quadratic probing and double hashing.">
+      <div className="flex flex-wrap gap-1.5" role="tablist">{MODES.map(([k, l]) => <button key={k} role="tab" aria-selected={k === mode} className={`badge ${k === mode ? '!bg-brand !text-white' : ''}`} onClick={() => switchMode(k)}>{l}</button>)}</div>
+      <div className="flex flex-wrap items-end gap-2"><label className="block"><span className="label">Integer key</span><input className="input !w-28 font-mono" value={v} onChange={(e) => setV(e.target.value)} aria-label="Key" /></label><button className="btn-primary" onClick={() => op('insert')}>Insert</button><button className="btn-ghost" onClick={() => op('search')}>Search</button><button className="btn-ghost" onClick={() => op('remove')}>Delete</button>
+        <button className="btn-ghost" onClick={() => { setLog([tbl.rehash()]); setHit(null); bump((n) => n + 1) }}>Rehash (grow)</button><button className="btn-ghost" onClick={() => { const t = new HashTable(mode, 7); for (const k of [10, 17, 24, 3, 8]) t.insert(k); setTbl(t); setLog(['Loaded keys 10, 17, 24, 3, 8 — 10, 17 and 24 all hash to slot 3 (mod 7): collisions!']); setHit(null) }}>Load collision demo</button><button className="btn-ghost" onClick={() => { setTbl(new HashTable(mode, 7)); setLog(['Cleared.']); setHit(null) }}>Clear</button></div>
+      <div className="card"><div className="grid gap-1.5" role="list" aria-label="Hash table slots">{Array.from({ length: tbl.cap }, (_, i) => { const on = hit === i; const content = mode === 'chaining' ? tbl.chains[i] : [tbl.slots[i]]; return (
+        <div key={i} role="listitem" className="flex items-center gap-2"><div className="w-8 text-right font-mono text-xs text-mute">{i}</div><div className="flex min-h-10 flex-1 items-center gap-1.5 rounded border px-2" style={{ borderColor: on ? '#2563EB' : '#CBD5E1', background: on ? '#EFF6FF' : '#fff' }}>
+          {mode === 'chaining' ? (tbl.chains[i].length ? tbl.chains[i].map((k, j) => <span key={j} className="flex items-center gap-1.5"><span className="rounded border-2 border-brand bg-white px-2 py-0.5 font-mono text-sm font-semibold">{k}</span>{j < tbl.chains[i].length - 1 && <span className="text-mute">→</span>}</span>) : <span className="text-xs text-mute">empty</span>)
+            : content[0] === null ? <span className="text-xs text-mute">empty</span> : content[0] === 'DEL' ? <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs text-mute">DELETED</span> : <span className="rounded border-2 border-brand bg-white px-2 py-0.5 font-mono text-sm font-semibold">{content[0]}</span>}</div></div>) })}</div>
+        <div className="mt-3 flex flex-wrap items-center gap-3 text-sm"><Pill>capacity {tbl.cap}</Pill><Pill>keys {tbl.size}</Pill><Pill>load factor α = {load.toFixed(2)}</Pill>{(mode === 'chaining' ? load > 1 : load > 0.7) && <span className="badge-warn">High load — consider rehashing</span>}</div></div>
+      <div className="card" aria-live="polite"><div className="label">What happened</div><ol className="list-decimal space-y-0.5 pl-5 text-sm leading-6">{log.map((l, i) => <li key={i}>{l}</li>)}</ol></div>
+      <Section title="How each strategy resolves collisions"><div className="card prose-p space-y-2"><p><b>Separate chaining:</b> each slot holds a list; colliding keys are appended. Load factor can exceed 1. Search cost ≈ 1 + α on average.</p><p><b>Linear probing:</b> try slot h, h+1, h+2 … Simple and cache-friendly but forms clusters.</p><p><b>Quadratic probing:</b> try h, h+1², h+2², … Reduces primary clustering but may miss free slots if the table is too full or its size is not chosen well.</p><p><b>Double hashing:</b> step size comes from a second hash h2(k) = 5 − (k mod 5) here. Best spread; the step must be coprime with the capacity (use a prime capacity).</p><p><b>Deletion</b> in open addressing uses a DELETED marker (tombstone) so later searches keep probing past it. <b>Rehashing</b> grows the table (next prime) and re-inserts every key, restoring a low load factor.</p></div></Section>
+      <Note>Average O(1) insert/search/delete; worst case O(n) when everything collides. Real hash maps (C++ unordered_map, Java HashMap, Python dict) use more sophisticated hash functions and growth rules.</Note>
+    </Page>
+  )
+}
