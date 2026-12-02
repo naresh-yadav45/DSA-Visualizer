@@ -3,11 +3,10 @@
 
 An interactive learning platform designed to make Data Structures and Algorithms easier to understand through step-by-step visualizations, algorithm animations, interactive demonstrations, and structured learning resources.
 
-< p align="center">
+
   <a href="https://dsa-visualizerl.vercel.app/">
     <strong>🌐 Explore Live Website</strong>
   </a>
-</ p>
 
 **Designed & Developed by [Naresh Yadav](https://github.com/naresh-yadav45)**
 
