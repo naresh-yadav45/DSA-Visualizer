@@ -1,4 +1,4 @@
-# 🚀 DSA Visualizer
+#  DSA Visualizer
 ### Visualize Data Structures. Understand Algorithms. Master DSA.
 
 An interactive learning platform designed to make Data Structures and Algorithms easier to understand through step-by-step visualizations, algorithm animations, interactive demonstrations, and structured learning resources.
@@ -20,7 +20,7 @@ Explore interactive algorithm visualizations and learn fundamental to advanced D
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### 1. Sorting Algorithm Visualizer
 - Interactive sorting demonstrations.
@@ -55,7 +55,7 @@ Explore graph algorithms through interactive demonstrations, including:
 
 ---
 
-## 📚 Data Structures & Algorithms Covered
+##  Data Structures & Algorithms Covered
 
 The platform provides learning content and interactive visualizations across multiple DSA topics.
 
@@ -75,7 +75,7 @@ The platform provides learning content and interactive visualizations across mul
 
 ---
 
-## 🎯 Learning & Practice
+##  Learning & Practice
 
 Additional learning features include:
 
@@ -103,7 +103,7 @@ Additional learning features include:
 
 ---
 
-## 🧠 How Algorithm Visualizations Work
+##  How Algorithm Visualizations Work
 
 The platform uses algorithm execution traces to demonstrate how algorithms operate on user-provided inputs.
 
@@ -116,7 +116,7 @@ The goal is to make algorithmic concepts easier to understand through visual lea
 
 ---
 
-## 🎨 User Interface
+##  User Interface
 
 The platform follows a clean and modern design approach:
 
@@ -129,7 +129,7 @@ The platform follows a clean and modern design approach:
 
 ---
 
-## 📖 Platform Scope & Notes
+##  Platform Scope & Notes
 
 - The resource library includes verified YouTube entries along with clearly identified search-based resources.
 - Some recommended books are paid publications.
@@ -140,7 +140,7 @@ The platform follows a clean and modern design approach:
 
 ---
 
-## 🚀 Project Goals
+##  Project Goals
 
 DSA Visualizer aims to make learning Data Structures and Algorithms more visual, interactive, and accessible.
 
